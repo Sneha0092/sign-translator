@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Language Translator</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">🤟</span>
+      <span class="logo-text">SignBridge</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="gesture">Hand → Text</button>
+      <button class="tab" data-tab="textsign">Text → Sign</button>
+    </nav>
+  </header>
+
+  <!-- ── TAB 1: Hand gesture → Text ── -->
+  <section class="tab-panel active" id="tab-gesture">
+    <div class="panel-layout">
+
+      <div class="camera-card">
+        <div class="camera-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="cam-badge" id="handStatus">No hand detected</div>
+        </div>
+        <div class="cam-controls">
+          <button id="startBtn" class="btn-primary">Start Camera</button>
+          <button id="stopBtn" class="btn-ghost" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-letter" id="resultLetter">—</div>
+        <div class="result-conf" id="resultConf">Confidence: —</div>
+
+        <div class="word-builder">
+          <div class="word-label">Word builder</div>
+          <div class="word-display" id="wordDisplay">_</div>
+          <div class="word-actions">
+            <button class="btn-ghost sm" id="addLetterBtn">Add letter</button>
+            <button class="btn-ghost sm" id="addSpaceBtn">Space</button>
+            <button class="btn-ghost sm danger" id="clearWordBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="sentence-box">
+          <div class="word-label">Sentence</div>
+          <div class="sentence-display" id="sentenceDisplay"></div>
+          <button class="btn-ghost sm" id="clearSentenceBtn">Clear all</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TAB 2: Text → Sign ── -->
+  <section class="tab-panel" id="tab-textsign">
+    <div class="text-sign-layout">
+      <div class="input-card">
+        <label class="input-label">Type a word or sentence</label>
+        <textarea id="textInput" placeholder="e.g. HELLO WORLD" rows="3"></textarea>
+        <div class="input-actions">
+          <button class="btn-primary" id="translateBtn">Translate to Signs</button>
+          <button class="btn-ghost" id="clearTextBtn">Clear</button>
+        </div>
+        <div class="speed-row">
+          <label>Animation speed</label>
+          <input type="range" id="speedSlider" min="300" max="2000" value="800" step="100"/>
+          <span id="speedVal">0.8s</span>
+        </div>
+      </div>
+
+      <div class="signs-output" id="signsOutput">
+        <div class="signs-placeholder">Signs will appear here</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
